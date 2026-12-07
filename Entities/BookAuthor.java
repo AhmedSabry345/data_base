@@ -1,5 +1,5 @@
 package Entities;
 
-public class Book_Author{
+public class BookAuthor{
   
 }
