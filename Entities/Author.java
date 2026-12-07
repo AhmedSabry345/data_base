@@ -1,4 +1,4 @@
-package cEntities;
+package Entities;
 
 /**
  *
