@@ -4,7 +4,7 @@ package Entities;
  *
  * @author Malak mohamed
  */
-public class Borrowing_Farouk {
+public class Borrowing {
     private int borrowing_id;
     private String status;
     private String borrowing_date;
