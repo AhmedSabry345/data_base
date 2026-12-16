@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "https://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Database connection -->
+        <property name="hibernate.connection.driver_class">org.postgresql.Driver</property>
+        <property name="hibernate.connection.url">jdbc:postgresql://localhost:5432/Hibernate</property>
+        <property name="hibernate.connection.username">postgres</property>
+        <property name="hibernate.connection.password">ahmed</property>
+
+        <!-- Hibernate settings -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+        <property name="hibernate.highlight_sql">true</property>
+
+
+        <property name="hibernate.hbm2ddl.auto">create</property>
+
+        <!-- Entity classes -->
+        <mapping class="Entities.Author"/>
+        <mapping class="Entities.Book"/>
+        <mapping class="Entities.BookCopy"/>
+        <mapping class="Entities.Borrowing"/>
+        <mapping class="Entities.Category"/>
+        <mapping class="Entities.Employee"/>
+        <mapping class="Entities.Fine"/>
+        <mapping class="Entities.Members"/>
+        <mapping class="Entities.Publisher"/>
+        <mapping class="Entities.Reservation"/>
+        <mapping class="Entities.Shelf"/>
+
+    </session-factory>
+</hibernate-configuration>
