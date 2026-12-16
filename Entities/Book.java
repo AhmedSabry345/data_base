@@ -1,120 +1,101 @@
 package Entities;
+
 import jakarta.persistence.*;
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "book")
+public class Book {
 
-public class Book{
-  @Id
-@GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "book_id")
+    private Integer bookId;
 
-    private int book_id;
+    @Column(name = "title", nullable = false, length = 200)
     private String title;
-    private String editon;
-    private String ISBN;
+
+    @Column(name = "isbn", nullable = false, unique = true, length = 20)
+    private String isbn;
+
+    @Column(name = "publication_year", nullable = false)
+    private Integer publicationYear;
+
+    @Column(name = "total_copies", nullable = false)
+    private Integer totalCopies;
+
+    @Column(name = "borrowed_copies", nullable = false)
+    private Integer borrowedCopies;
+
+    @Column(name = "language", nullable = false, length = 50)
     private String language;
-    private int publication_year;
-    private int total_copies;
-    private int borrowed_copies;
-   @ManyToOne
-    @JoinColumn(name = "publisher_id")
-    private publisher publisher;
 
-    @ManyToOne
-    @JoinColumn(name = "category_id")
-    private category category;
+    @Column(name = "edition", nullable = false, length = 50)
+    private String edition;
 
-    public Book(int book_id, String title, String editon, String iSBN, String language, int publication_year,
-            int total_copies, int borrowed_copies, Entities.publisher publisher, Entities.category category) {
-        this.book_id = book_id;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "category_id", nullable = false)
+    private Category category;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "publisher_id", nullable = false)
+    private Publisher publisher;
+
+    @ManyToMany
+    @JoinTable(
+        name = "book_author",
+        joinColumns = @JoinColumn(name = "book_id"),
+        inverseJoinColumns = @JoinColumn(name = "author_id"))
+    private Set<Author> authors = new HashSet<>();
+
+    public Book() {
+    }
+
+    public Book(String title, String isbn, Integer publicationYear, Integer totalCopies,
+                Integer borrowedCopies, String language, String edition,
+                Category category, Publisher publisher) {
         this.title = title;
-        this.editon = editon;
-        ISBN = iSBN;
+        this.isbn = isbn;
+        this.publicationYear = publicationYear;
+        this.totalCopies = totalCopies;
+        this.borrowedCopies = borrowedCopies;
         this.language = language;
-        this.publication_year = publication_year;
-        this.total_copies = total_copies;
-        this.borrowed_copies = borrowed_copies;
-        this.publisher = publisher;
+        this.edition = edition;
         this.category = category;
-    }
-
-    public int getBook_id() {
-        return book_id;
-    }
-
-    public void setBook_id(int book_id) {
-        this.book_id = book_id;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getEditon() {
-        return editon;
-    }
-
-    public void setEditon(String editon) {
-        this.editon = editon;
-    }
-
-    public String getISBN() {
-        return ISBN;
-    }
-
-    public void setISBN(String iSBN) {
-        ISBN = iSBN;
-    }
-
-    public String getLanguage() {
-        return language;
-    }
-
-    public void setLanguage(String language) {
-        this.language = language;
-    }
-
-    public int getPublication_year() {
-        return publication_year;
-    }
-
-    public void setPublication_year(int publication_year) {
-        this.publication_year = publication_year;
-    }
-
-    public int getTotal_copies() {
-        return total_copies;
-    }
-
-    public void setTotal_copies(int total_copies) {
-        this.total_copies = total_copies;
-    }
-
-    public int getBorrowed_copies() {
-        return borrowed_copies;
-    }
-
-    public void setBorrowed_copies(int borrowed_copies) {
-        this.borrowed_copies = borrowed_copies;
-    }
-
-    public publisher getPublisher() {
-        return publisher;
-    }
-
-    public void setPublisher(publisher publisher) {
         this.publisher = publisher;
     }
 
-    public category getCategory() {
-        return category;
-    }
+    public Integer getBookId() { return bookId; }
+    public void setBookId(Integer bookId) { this.bookId = bookId; }
 
-    public void setCategory(category category) {
-        this.category = category;
-    }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
 
+    public String getIsbn() { return isbn; }
+    public void setIsbn(String isbn) { this.isbn = isbn; }
+
+    public Integer getPublicationYear() { return publicationYear; }
+    public void setPublicationYear(Integer publicationYear) { this.publicationYear = publicationYear; }
+
+    public Integer getTotalCopies() { return totalCopies; }
+    public void setTotalCopies(Integer totalCopies) { this.totalCopies = totalCopies; }
+
+    public Integer getBorrowedCopies() { return borrowedCopies; }
+    public void setBorrowedCopies(Integer borrowedCopies) { this.borrowedCopies = borrowedCopies; }
+
+    public String getLanguage() { return language; }
+    public void setLanguage(String language) { this.language = language; }
+
+    public String getEdition() { return edition; }
+    public void setEdition(String edition) { this.edition = edition; }
+
+    public Category getCategory() { return category; }
+    public void setCategory(Category category) { this.category = category; }
+
+    public Publisher getPublisher() { return publisher; }
+    public void setPublisher(Publisher publisher) { this.publisher = publisher; }
+
+    public Set<Author> getAuthors() { return authors; }
+    public void setAuthors(Set<Author> authors) { this.authors = authors; }
 }
