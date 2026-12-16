@@ -1,105 +1,77 @@
 package Entities;
+
 import jakarta.persistence.*;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "borrowing")
-
 public class Borrowing {
-    
-@Id
-@GeneratedValue(strategy = GenerationType.IDENTITY)
 
-    private int borrowin_id;
-    private String borrowing_date;
-    private String due_date;
-    private String return_date;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "borrowing_id")
+    private Integer borrowingId;
+
+    @Column(name = "borrowing_date", nullable = false)
+    private LocalDate borrowingDate;
+
+    @Column(name = "due_date", nullable = false)
+    private LocalDate dueDate;
+
+    @Column(name = "return_date")
+    private LocalDate returnDate;
+
+    // Borrowed, Returned or Overdue
+    @Column(name = "status", nullable = false, length = 30)
     private String status;
-     @ManyToOne
-@JoinColumn(name = "member_id")
-private members member;
 
-@ManyToOne
-@JoinColumn(name = "copy_id")
-private book_copy copy;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "member_id", nullable = false)
+    private Members member;
 
-@ManyToOne
-@JoinColumn(name = "employee_id")
-private employee employee;
-    
-       public Borrowing(int borrowin_id, String borrowing_date, String due_date, String return_date, String status,
-        members member, book_copy copy, Entities.employee employee) {
-    this.borrowin_id = borrowin_id;
-    this.borrowing_date = borrowing_date;
-    this.due_date = due_date;
-    this.return_date = return_date;
-    this.status = status;
-    this.member = member;
-    this.copy = copy;
-    this.employee = employee;
-}
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "copy_id", nullable = false)
+    private BookCopy copy;
 
-       public int getBorrowin_id() {
-           return borrowin_id;
-       }
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "employee_id", nullable = false)
+    private Employee employee;
 
-       public void setBorrowin_id(int borrowin_id) {
-           this.borrowin_id = borrowin_id;
-       }
+    public Borrowing() {
+    }
 
-       public String getBorrowing_date() {
-           return borrowing_date;
-       }
+    public Borrowing(LocalDate borrowingDate, LocalDate dueDate, LocalDate returnDate,
+                     String status, Members member, BookCopy copy, Employee employee) {
+        this.borrowingDate = borrowingDate;
+        this.dueDate = dueDate;
+        this.returnDate = returnDate;
+        this.status = status;
+        this.member = member;
+        this.copy = copy;
+        this.employee = employee;
+    }
 
-       public void setBorrowing_date(String borrowing_date) {
-           this.borrowing_date = borrowing_date;
-       }
+    public Integer getBorrowingId() { return borrowingId; }
+    public void setBorrowingId(Integer borrowingId) { this.borrowingId = borrowingId; }
 
-       public String getDue_date() {
-           return due_date;
-       }
+    public LocalDate getBorrowingDate() { return borrowingDate; }
+    public void setBorrowingDate(LocalDate borrowingDate) { this.borrowingDate = borrowingDate; }
 
-       public void setDue_date(String due_date) {
-           this.due_date = due_date;
-       }
+    public LocalDate getDueDate() { return dueDate; }
+    public void setDueDate(LocalDate dueDate) { this.dueDate = dueDate; }
 
-       public String getReturn_date() {
-           return return_date;
-       }
+    public LocalDate getReturnDate() { return returnDate; }
+    public void setReturnDate(LocalDate returnDate) { this.returnDate = returnDate; }
 
-       public void setReturn_date(String return_date) {
-           this.return_date = return_date;
-       }
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
 
-       public String getStatus() {
-           return status;
-       }
+    public Members getMember() { return member; }
+    public void setMember(Members member) { this.member = member; }
 
-       public void setStatus(String status) {
-           this.status = status;
-       }
+    public BookCopy getCopy() { return copy; }
+    public void setCopy(BookCopy copy) { this.copy = copy; }
 
-       public members getMember() {
-           return member;
-       }
-
-       public void setMember(members member) {
-           this.member = member;
-       }
-
-       public book_copy getCopy() {
-           return copy;
-       }
-
-       public void setCopy(book_copy copy) {
-           this.copy = copy;
-       }
-
-       public employee getEmployee() {
-           return employee;
-       }
-
-       public void setEmployee(employee employee) {
-           this.employee = employee;
-       }
-
+    public Employee getEmployee() { return employee; }
+    public void setEmployee(Employee employee) { this.employee = employee; }
 }
